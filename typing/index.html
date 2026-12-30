@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>岚的粉色打字练习</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fff5f8;
+        --bg-soft: #ffe9f1;
+        --panel: #ffffff;
+        --panel-soft: #fff0f5;
+        --ink: #4a2233;
+        --ink-soft: #8a5a6d;
+        --pink: #ec5f92;
+        --pink-deep: #d63d78;
+        --pink-soft: #ffd3e3;
+        --line: #f6c9d9;
+        --good: #2e9e6b;
+        --shadow: 0 18px 40px rgba(214, 61, 120, 0.13);
+        --key-shadow: 0 3px 0 rgba(160, 70, 105, 0.28), 0 6px 12px rgba(160, 70, 105, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #22101a;
+          --bg-soft: #2e1622;
+          --panel: #331a28;
+          --panel-soft: #3d2031;
+          --ink: #ffeef5;
+          --ink-soft: #d8a7ba;
+          --pink: #ff8fb5;
+          --pink-deep: #ff7aa8;
+          --pink-soft: #5a2c42;
+          --line: #5a3348;
+          --good: #5fd69d;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+          --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        background:
+          radial-gradient(720px 420px at 12% -6%, var(--bg-soft), transparent 65%),
+          radial-gradient(640px 420px at 96% 0%, var(--bg-soft), transparent 60%),
+          var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; min-height: 3.25rem; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+
+      header { text-align: center; margin-bottom: 26px; }
+      header h1 {
+        margin: 0 0 10px;
+        font-size: clamp(30px, 5.4vw, 46px);
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+      }
+      header h1 .accent { color: var(--pink-deep); }
+      header p {
+        margin: 0 auto;
+        max-width: 640px;
+        font-size: clamp(16px, 2.6vw, 19px);
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .home-tip {
+        display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: 8px; margin-top: 16px;
+        background: var(--panel); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 8px 18px;
+        font-size: 16px; box-shadow: var(--shadow);
+      }
+      .mini-key {
+        display: inline-grid; place-items: center;
+        width: 30px; height: 30px; border-radius: 8px;
+        background: linear-gradient(145deg, #fff, #ffd9e7);
+        color: #7c2c4b; font-weight: 800;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        box-shadow: var(--key-shadow);
+        position: relative;
+      }
+      .mini-key::after {
+        content: ""; position: absolute; bottom: 4px; left: 50%;
+        width: 10px; height: 3px; border-radius: 2px;
+        transform: translateX(-50%); background: #c95b86;
+      }
+
+      .layout {
+        display: grid; grid-template-columns: 288px 1fr; gap: 22px; align-items: start;
+      }
+
+      /* ---- level path ---- */
+      .levels {
+        background: var(--panel); border: 1.5px solid var(--line);
+        border-radius: 24px; padding: 20px 18px; box-shadow: var(--shadow);
+        position: sticky; top: 20px;
+      }
+      .levels h2 { margin: 0 0 4px; font-size: 20px; }
+      .levels .sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+      .level-list {
+        list-style: none; margin: 0; padding: 2px 6px 2px 2px; display: grid; gap: 10px;
+        max-height: calc(100vh - 250px); min-height: 220px; overflow-y: auto;
+        scrollbar-width: thin; scrollbar-color: var(--pink-soft) transparent;
+      }
+      .level-group {
+        font-size: 16px; font-weight: 800; color: var(--pink-deep);
+        margin-top: 12px; padding: 0 4px;
+      }
+      .level-group:first-child { margin-top: 0; }
+      .level-btn {
+        width: 100%; text-align: left; display: flex; gap: 12px; align-items: center;
+        background: var(--panel-soft); color: var(--ink);
+        border: 2px solid transparent; border-radius: 16px;
+        padding: 12px 14px; min-height: 60px;
+        transition: border-color 0.15s, background 0.15s, transform 0.15s;
+      }
+      .level-btn:hover { border-color: var(--pink-soft); }
+      .level-btn[aria-current="true"] {
+        background: linear-gradient(120deg, #fff, #ffe0ec);
+        border-color: var(--pink);
+      }
+      @media (prefers-color-scheme: dark) {
+        .level-btn[aria-current="true"] { background: linear-gradient(120deg, #47253a, #5a2c42); }
+      }
+      .level-num {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: #fff; color: var(--pink-deep);
+        border: 2px solid var(--pink-soft);
+        font-weight: 800; font-size: 17px;
+      }
+      .level-btn[aria-current="true"] .level-num {
+        background: var(--pink); color: #fff; border-color: var(--pink);
+      }
+      .level-text { min-width: 0; }
+      .level-name { display: block; font-weight: 700; font-size: 17px; line-height: 1.35; }
+      .level-desc { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+
+      /* ---- practice panel ---- */
+      .stage {
+        background: var(--panel); border: 1.5px solid var(--line);
+        border-radius: 24px; padding: 24px 24px 20px; box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+      }
+      .stage-top {
+        display: flex; flex-wrap: wrap; gap: 10px 16px;
+        align-items: baseline; justify-content: space-between;
+      }
+      .stage-title { font-size: clamp(21px, 3.4vw, 27px); font-weight: 800; margin: 0; }
+      .stage-meta { color: var(--ink-soft); font-size: 15px; display: flex; gap: 16px; flex-wrap: wrap; }
+      .stage-meta b { color: var(--pink-deep); font-variant-numeric: tabular-nums; }
+
+      .progress {
+        height: 12px; border-radius: 999px; background: var(--panel-soft);
+        border: 1px solid var(--line); margin: 16px 0 6px; overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%; width: 0%; border-radius: 999px;
+        background: linear-gradient(90deg, #ffb7d1, var(--pink));
+        transition: width 0.25s ease;
+      }
+
+      .target-zone { text-align: center; padding: 18px 4px 8px; min-height: 196px; }
+      .target-label {
+        font-size: clamp(19px, 3.4vw, 25px); font-weight: 700; color: var(--ink-soft);
+        min-height: 1.5em; margin-bottom: 10px; line-height: 1.5;
+      }
+      .target-label .zh { color: var(--ink); font-size: 1.25em; letter-spacing: 0.12em; }
+      .target {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+        gap: 6px 4px;
+        font-family: ui-monospace, "SF Mono", Consolas, "Courier New", monospace;
+        font-weight: 800; line-height: 1.15;
+      }
+      .target.size-xl { font-size: clamp(46px, 9vw, 76px); }
+      .target.size-lg { font-size: clamp(38px, 7.4vw, 60px); }
+      .target.size-md { font-size: clamp(29px, 5.6vw, 44px); }
+      .ch {
+        min-width: 0.78em; padding: 0.06em 0.08em; border-radius: 0.22em;
+        color: var(--ink); opacity: 0.38; text-align: center;
+        transition: opacity 0.15s, background 0.15s, transform 0.15s;
+      }
+      .ch.space-ch { min-width: 1.5em; font-size: 0.42em; align-self: center; letter-spacing: 0.1em; }
+      .ch.done { opacity: 0.55; color: var(--good); }
+      .ch.now {
+        opacity: 1; background: var(--pink-soft); color: var(--pink-deep);
+        box-shadow: inset 0 0 0 2.5px var(--pink);
+        transform: translateY(-3px);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .ch.now { animation: bob 1.1s ease-in-out infinite; }
+        @keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(1px); } }
+        .shake { animation: shake 0.32s ease; }
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          25% { transform: translateX(-7px); }
+          75% { transform: translateX(7px); }
+        }
+      }
+
+      .hint {
+        text-align: center; font-size: clamp(17px, 3vw, 21px);
+        margin-top: 14px; min-height: 1.6em; line-height: 1.6;
+      }
+      .hint .finger { color: var(--pink-deep); font-weight: 800; }
+      .hint .keyname {
+        display: inline-grid; place-items: center; vertical-align: -0.18em;
+        min-width: 1.7em; min-height: 1.7em; padding: 0.08em 0.3em; margin: 0 0.15em; line-height: 1.4;
+        border-radius: 0.35em; background: linear-gradient(145deg, #fff, #ffc9dd);
+        color: #7c2c4b; font-weight: 800;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        box-shadow: var(--key-shadow);
+      }
+      .feedback {
+        text-align: center; min-height: 1.7em; margin-top: 4px;
+        font-size: 17px; color: var(--ink-soft); line-height: 1.6;
+      }
+      .feedback.good { color: var(--good); font-weight: 700; }
+
+      /* ---- keyboard ---- */
+      .keyboard {
+        margin-top: 18px; padding: 16px 14px 14px;
+        background: linear-gradient(120deg, var(--panel-soft), var(--pink-soft));
+        border: 1.5px solid var(--line); border-radius: 22px;
+        display: grid; gap: 8px;
+      }
+      .kb-row { display: flex; gap: 7px; justify-content: center; }
+      .kb-row.offset-1 { padding: 0 1.6%; }
+      .kb-row.offset-2 { padding: 0 3.4%; }
+      .key {
+        flex: 1 1 0; min-width: 0; height: 60px; min-height: 60px;
+        border: none; border-radius: 12px; padding: 0;
+        color: #6d2947; font-weight: 800;
+        font-size: clamp(14px, 2.4vw, 21px);
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        box-shadow: var(--key-shadow);
+        position: relative;
+        transition: transform 0.08s, box-shadow 0.08s, outline-color 0.12s;
+        outline: 3px solid transparent; outline-offset: 1px;
+      }
+      .key.home::after {
+        content: ""; position: absolute; bottom: 7px; left: 50%;
+        width: 14px; height: 4px; border-radius: 2px;
+        transform: translateX(-50%); background: rgba(160, 60, 100, 0.55);
+      }
+      .key.target-key {
+        outline-color: var(--pink-deep);
+        transform: translateY(-4px) scale(1.07);
+        box-shadow: 0 8px 0 rgba(160, 70, 105, 0.3), 0 14px 24px rgba(214, 61, 120, 0.4);
+        z-index: 1;
+      }
+      .key.pressed { transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+      .key.wrong-key { outline-color: #e05252; background: #ffd9d9 !important; }
+      .key.space-key { flex: 3.2 1 0; font-size: 16px; letter-spacing: 0.35em; font-family: inherit; }
+      .key.shift-key { flex: 1.5 1 0; font-size: 15px; letter-spacing: 0.06em; }
+      .key.shift-on {
+        outline-color: var(--pink-deep);
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 rgba(160, 70, 105, 0.3), 0 6px 14px rgba(214, 61, 120, 0.35);
+      }
+
+      .stage-actions {
+        display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px;
+      }
+      .btn {
+        border-radius: 999px; padding: 14px 30px; font-size: 18.5px; font-weight: 700; min-height: 56px;
+        border: 2px solid var(--pink); background: var(--panel); color: var(--pink-deep);
+        transition: background 0.15s, transform 0.1s;
+      }
+      .btn:hover { background: var(--panel-soft); }
+      .btn:active { transform: scale(0.97); }
+      .btn.primary { background: var(--pink); color: #fff; }
+      .btn.primary:hover { background: var(--pink-deep); }
+      .btn[hidden] { display: none; }
+
+      .done-panel { text-align: center; padding: 26px 10px 14px; }
+      .done-panel[hidden] { display: none; }
+      .done-panel .big { font-size: clamp(30px, 6vw, 44px); font-weight: 800; margin: 0 0 10px; }
+      .done-panel .big .accent { color: var(--pink-deep); }
+      .done-panel p { font-size: 18px; line-height: 1.75; color: var(--ink-soft); margin: 0 auto; max-width: 480px; }
+      .done-panel p b { color: var(--pink-deep); }
+
+      .petal {
+        position: absolute; top: -18px; border-radius: 80% 0 80% 0;
+        pointer-events: none; opacity: 0.9;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .petal { animation: fall linear forwards; }
+        @keyframes fall {
+          to { transform: translateY(560px) rotate(340deg); opacity: 0; }
+        }
+      }
+
+      .tips {
+        margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      }
+      .tip {
+        background: var(--panel); border: 1.5px solid var(--line); border-radius: 18px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .tip h3 { margin: 0 0 6px; font-size: 17px; color: var(--pink-deep); }
+      .tip p { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
+
+      footer {
+        text-align: center; margin-top: 30px; color: var(--ink-soft);
+        font-size: 15.5px; line-height: 1.8;
+      }
+
+      @media (max-width: 860px) {
+        .layout { grid-template-columns: 1fr; }
+        .stage { order: -1; }
+        .levels { position: static; }
+        .level-list { grid-template-columns: 1fr 1fr; max-height: 430px; }
+        .level-group { grid-column: 1 / -1; }
+        .level-desc { display: none; }
+        .level-btn { min-height: 56px; padding: 10px 12px; }
+        .tips { grid-template-columns: 1fr; }
+        .stage { padding: 20px 14px 16px; }
+        .keyboard { padding: 12px 8px 10px; gap: 6px; }
+        .kb-row { gap: 4px; }
+        .key { height: 46px; min-height: 46px; border-radius: 9px; font-size: 15px; }
+        .key.shift-key { font-size: 13px; }
+        .target-zone { min-height: 170px; }
+      }
+      @media (max-width: 460px) {
+        .wrap { padding: 20px 12px 44px; }
+        .level-list { grid-template-columns: 1fr; max-height: 380px; }
+        .level-desc { display: block; }
+        .key { height: 44px; min-height: 44px; font-size: 13.5px; }
+        .key.space-key { font-size: 14px; }
+      }
+
+      .steps { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px; }
+      .step { display:inline-flex; align-items:center; gap:9px; background:var(--panel); border:1.5px solid var(--line);
+        border-radius:999px; padding:9px 18px 9px 10px; font-size:17px; font-weight:700; box-shadow:var(--shadow); }
+      .step i { font-style:normal; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+        background:var(--pink); color:#fff; font-weight:800; }
+      .level-intro { margin:14px 0 0; background:var(--panel-soft); border:1.5px solid var(--line); border-radius:16px;
+        padding:13px 18px; font-size:17.5px; line-height:1.65; }
+      .level-intro b { color:var(--pink-deep); }
+      .progress-row { display:flex; align-items:center; gap:14px; margin-top:14px; }
+      .progress-row .progress { flex:1; margin:0; height:16px; }
+      .progress-pct { font-size:20px; font-weight:800; color:var(--pink-deep); min-width:3.2em; text-align:right;
+        font-variant-numeric:tabular-nums; }
+      .remain { text-align:center; font-size:17px; color:var(--ink-soft); margin-top:8px; }
+      .remain b { color:var(--pink-deep); font-size:19px; }
+      .paused-banner { text-align:center; margin-top:14px; background:var(--pink-soft); color:var(--pink-deep);
+        border-radius:16px; padding:16px; font-size:20px; font-weight:800; line-height:1.6; }
+      .paused-banner[hidden], .focus-banner[hidden] { display:none; }
+      .focus-banner { text-align:center; margin-top:14px; border:2px dashed var(--pink); color:var(--pink-deep);
+        border-radius:16px; padding:14px; font-size:18px; font-weight:700; }
+      .level-mark { flex:none; margin-left:auto; font-size:14px; font-weight:800; color:var(--good); }
+      .level-mark.doing { color:var(--pink-deep); }
+      .key.back-key { flex:1.35 1 0; font-size:16px; font-family:inherit; }
+      body.big-eye { --bg:#fdf3ec; --bg-soft:#fbe7dd; --panel:#fffaf5; --panel-soft:#fdf0e6; --ink:#3d2430; }
+      body.big-eye .target.size-xl { font-size:clamp(56px,11vw,92px); }
+      body.big-eye .target.size-lg { font-size:clamp(46px,9vw,74px); }
+      body.big-eye .target.size-md { font-size:clamp(36px,7vw,56px); }
+      body.big-eye .hint { font-size:clamp(21px,3.8vw,27px); }
+      body.big-eye .target-label { font-size:clamp(23px,4vw,31px); }
+      body.big-eye .level-intro, body.big-eye .feedback { font-size:19.5px; }
+      @media (prefers-color-scheme: dark) {
+        body.big-eye { --bg:#241a18; --bg-soft:#2e201c; --panel:#33231f; --panel-soft:#3d2a24; --ink:#fff1e8; }
+      }
+      @media (max-width:860px){ .key{height:54px;min-height:54px;} .btn{flex:1 1 42%;} }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>岚，慢慢来，<span class="accent">今天打一关就好</span></h1>
+        <p>岚，欢迎来练打字，配你的白粉键盘慢慢来就好。一共二十八关，每天一关、10 分钟左右；不用注册，打开就能打。</p>
+        <div class="steps" aria-label="怎么练，三步就行">
+          <span class="step"><i>1</i>选一关</span>
+          <span class="step"><i>2</i>看亮起来的键</span>
+          <span class="step"><i>3</i>在键盘上按它</span>
+        </div>
+        <div class="home-tip">
+          <span>先把两个食指放好：左手</span>
+          <span class="mini-key" aria-hidden="true">F</span>
+          <span>右手</span>
+          <span class="mini-key" aria-hidden="true">J</span>
+          <span>键上有小凸点，摸到就是家</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="levels" aria-label="练习关卡">
+          <h2>二十八关小路</h2>
+          <p class="sub">分六段慢慢走，不用一次打完。一天一关，手会自己记住位置；打完一关还能再练一轮，顺序会打乱。</p>
+          <ul class="level-list" id="levelList"></ul>
+        </nav>
+
+        <main class="stage" id="stage">
+          <div class="stage-top">
+            <h2 class="stage-title" id="stageTitle"></h2>
+            <div class="stage-meta">
+              <span id="roundMeta"></span>
+              <span>已练 <b id="timer">00:00</b></span>
+              <span>打对 <b id="hitCount">0</b> 个</span>
+            </div>
+          </div>
+          <p class="level-intro" id="levelIntro"></p>
+          <div class="progress-row">
+            <div class="progress" role="progressbar" aria-label="这一关的进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <p class="remain" id="remainText"></p>
+          <div class="paused-banner" id="pausedBanner" hidden>先歇一会儿，手腕活动活动。<br>准备好了，点下面「继续打」就行。</div>
+          <div class="focus-banner" id="focusBanner" hidden>回来啦，点一下这里，接着刚才的打。</div>
+
+          <div id="practiceZone">
+            <div class="target-zone">
+              <div class="target-label" id="targetLabel"></div>
+              <div class="target size-xl" id="target" aria-label="要打的内容"></div>
+            </div>
+            <p class="hint" id="hint"></p>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="done-panel" id="donePanel" hidden>
+            <p class="big">这一关<span class="accent">打完啦</span></p>
+            <p id="doneText"></p>
+          </div>
+
+          <div class="keyboard" id="keyboard" aria-label="键盘示意，亮起来的键就是下一个要按的"></div>
+
+          <div class="stage-actions">
+            <button class="btn primary" id="pauseBtn" type="button">暂停休息</button>
+            <button class="btn" id="restartBtn" type="button">这一关重来</button>
+            <button class="btn" id="bigEyeBtn" type="button" aria-pressed="false">大字护眼：关</button>
+            <button class="btn" id="soundBtn" type="button" aria-pressed="false">声音：关</button>
+            <button class="btn" id="restBtn" type="button" hidden>先休息一下</button>
+            <button class="btn" id="againBtn" type="button" hidden>再练一轮</button>
+            <button class="btn primary" id="nextBtn" type="button" hidden>去下一关</button>
+          </div>
+        </main>
+      </div>
+
+      <section class="tips" aria-label="打字小提醒">
+        <div class="tip">
+          <h3>眼睛看屏幕</h3>
+          <p>尽量别低头找键。亮起来的键在屏幕上，手指慢慢摸过去，摸错了也没关系。</p>
+        </div>
+        <div class="tip">
+          <h3>打完就回家</h3>
+          <p>每个手指打完一个键，就回到中间一排。两个食指始终能摸到 F 和 J 的小凸点。</p>
+        </div>
+        <div class="tip">
+          <h3>慢，就是快</h3>
+          <p>先求打对，不求打快。每天 10 分钟，比偶尔练一小时管用得多。</p>
+        </div>
+      </section>
+
+      <footer>今天这一关打完就可以休息啦，明天再来下一关。焦糖在旁边陪练，打累了就摸摸它。</footer>
+    </div>
+
+    <script>
+      var LEVELS = [
+        /* 第一段：找准手指的家 */
+        {
+          group: "第一段 · 找准手指的家",
+          name: "认识 F 和 J",
+          desc: "两个食指的家，先摸熟小凸点",
+          items: [
+            ["ffffjjjj", "左食指打 F，右食指打 J"],
+            ["fjfjfjfj", "左右食指轮流来"],
+            ["ffjjffjj", "打完记得手指别跑远"],
+            ["fjjffjjf", "眼睛看着屏幕打"],
+            ["fjfjjfjf", "稳稳的，不用快"],
+            ["jfjffjfj", "换右手先开始"],
+            ["fffjjjfj", "连打三个也不慌"],
+            ["jjjfffjf", "手指轻轻落下就好"],
+            ["fjfjffjj", "节奏慢慢找"],
+            ["ffjfjfjj", "最后一组，摸摸小凸点还在不在"]
+          ]
+        },
+        {
+          group: "第一段 · 找准手指的家",
+          name: "中间排 · 左手",
+          desc: "左手四个手指排排坐",
+          items: [
+            ["asdfasdf", "左手四指依次落下，小指先来"],
+            ["fdsafdsa", "从食指倒回小指"],
+            ["asdfgfdsa", "食指再向右伸一格到 G"],
+            ["sdfgasdf", "无名指打头，慢慢来"],
+            ["afdsafds", "小指和食指轮流"],
+            ["dasfdafs", "顺序打乱了，眼睛看屏幕"],
+            ["gfdsgfds", "食指在 F 和 G 之间来回"],
+            ["asdfgfds", "顺着去，倒着回"],
+            ["sagdfasd", "最后一组，稳稳的"]
+          ]
+        },
+        {
+          group: "第一段 · 找准手指的家",
+          name: "中间排 · 右手",
+          desc: "右手四个手指排排坐",
+          items: [
+            ["jkl;jkl;", "右手四指依次落下，食指先来"],
+            [";lkj;lkj", "从小指倒回食指"],
+            ["hjkl;lkjh", "食指向左伸一格到 H"],
+            ["klj;hjkl", "顺序打乱，慢慢找"],
+            ["j;lkj;lk", "食指和小指轮流"],
+            ["lhjklhjh", "食指在 H 和 J 之间来回"],
+            ["jkl;;lkj", "顺着去，倒着回"],
+            ["k;ljhk;j", "混合来一遍"],
+            ["hjkljkl;", "最后一组，手别飘"]
+          ]
+        },
+        {
+          group: "第一段 · 找准手指的家",
+          name: "中间一排大集合",
+          desc: "八个手指一起上，这是大本营",
+          items: [
+            ["asdfjkl;", "从左到右，八个手指依次落下"],
+            ["fdsa;lkj", "再从中间往两边"],
+            ["asdf;lkj", "左手顺着打，右手倒着打"],
+            ["fjdksla;", "左右交替，像走路一样"],
+            ["asjdfkl;", "混合来一遍"],
+            [";alskdjf", "从两边往中间收"],
+            ["fghjfghj", "两个食指向中间伸"],
+            ["asdfghjkl;", "整排从左到右走一遍"],
+            [";lkjhgfdsa", "再整排倒回来"]
+          ]
+        },
+        {
+          group: "第一段 · 找准手指的家",
+          name: "中间排小挑战",
+          desc: "只用中间一排，拼出小词组",
+          items: [
+            ["sad fall", "带空格了，词之间大拇指按一下"],
+            ["glass salad", "眼睛看屏幕，手自己找"],
+            ["ask dad", "短短的，稳稳打"],
+            ["half flask", "食指负责的键最多"],
+            ["shall ask", "两个词连起来"],
+            ["fall salad", "打完手指回中间一排"],
+            ["dad shall", "慢慢来，不抢拍"],
+            ["salad glass", "最后一组，手感来了"]
+          ]
+        },
+        /* 第二段：上下两排 */
+        {
+          group: "第二段 · 上下两排",
+          name: "上面一排 · 左手",
+          desc: "左手手指向上伸一格，再回家",
+          items: [
+            ["qwerqwer", "左手四指依次伸上去"],
+            ["rewqrewq", "从食指倒回小指"],
+            ["qwertrewq", "食指再向右伸一格到 T"],
+            ["wertqwer", "无名指打头"],
+            ["tqwertre", "食指在 T 和 R 之间来回"],
+            ["eqwrteqw", "打乱了，伸上去再回来"],
+            ["qweqwert", "小指、无名指、中指轮流"],
+            ["qwertqwe", "最后一组"]
+          ]
+        },
+        {
+          group: "第二段 · 上下两排",
+          name: "上面一排 · 右手",
+          desc: "右手手指向上伸一格，再回家",
+          items: [
+            ["yuiopyuiop", "右手五指依次伸上去"],
+            ["poiupoiu", "从小指倒回食指"],
+            ["yuiopoiuy", "顺着去，倒着回"],
+            ["uiopyuio", "食指打头"],
+            ["pyuioyui", "小指也参与进来"],
+            ["iouypoui", "打乱了，慢慢找"],
+            ["yupioyui", "眼睛看屏幕，不低头"],
+            ["poiuyuiop", "最后一组"]
+          ]
+        },
+        {
+          group: "第二段 · 上下两排",
+          name: "上面一排大集合",
+          desc: "整排连起来打",
+          items: [
+            ["qwertyuiop", "整排从左到右走一遍"],
+            ["poiuytrewq", "再整排倒回来"],
+            ["qwerpoiu", "左手顺打，右手倒打"],
+            ["rwpqeiou", "食指伸得最远，慢慢来"],
+            ["tyuityui", "中间地带，两个食指的地盘"],
+            ["qweuiopq", "两边的小手指也参与"],
+            ["wertyuio", "从左往右滑过去"],
+            ["poiuytre", "倒回来一半，稳住"]
+          ]
+        },
+        {
+          group: "第二段 · 上下两排",
+          name: "下面一排 · 左手",
+          desc: "左手手指向下探一格，再回家",
+          items: [
+            ["zxcvzxcv", "左手四指依次探下去"],
+            ["vcxzvcxz", "从食指倒回小指"],
+            ["zxcvbvcxz", "食指再向右探一格到 B"],
+            ["xcvbzxcv", "无名指打头"],
+            ["cvbzxcvb", "中指打头"],
+            ["bvcxzbvc", "食指在 B 和 V 之间来回"],
+            ["zxvczxvc", "打乱了，探下去再回来"],
+            ["zxcvbzxc", "最后一组"]
+          ]
+        },
+        {
+          group: "第二段 · 上下两排",
+          name: "下面一排 · 右手",
+          desc: "右手向下探，逗号句号也在这一排",
+          items: [
+            ["nm,.nm,.", "食指、中指、无名指依次探下去"],
+            [".,mn.,mn", "从无名指倒回食指"],
+            ["nm,.,mn", "顺着去，倒着回"],
+            ["mn,.nm,.", "食指的两个键轮流"],
+            [",.nm,.nm", "逗号句号打头"],
+            ["n,m.n,m.", "逗号句号轮流来"],
+            [".mn,nm,.", "打乱了，慢慢找"],
+            ["nmnm,.,.", "最后一组"]
+          ]
+        },
+        {
+          group: "第二段 · 上下两排",
+          name: "三排大集合",
+          desc: "三排混着打，手指开始自己找路",
+          items: [
+            ["qazwsx", "一列一列往下打"],
+            ["edcrfv", "继续往右走"],
+            ["tgbyhn", "中间地带，两个食指的地盘"],
+            ["ujmik,", "右手也一列一列来"],
+            ["ol.;p/", "右手最后两列"],
+            ["asdfqwer", "中间排加上面排"],
+            ["jkl;uiop", "右手两排连起来"],
+            ["zxcvbnm,", "下面一排顺一遍"],
+            ["qwerasdf", "上面排再回中间排"]
+          ]
+        },
+        /* 第三段：数字和符号 */
+        {
+          group: "第三段 · 数字和符号",
+          name: "数字排 · 左手",
+          desc: "手指伸到最上面一排",
+          items: [
+            ["1234512345", "左手数字从小到大"],
+            ["5432154321", "再从大到小"],
+            ["1234554321", "顺着去，倒着回"],
+            ["1352413524", "跳着打，眼睛看屏幕"],
+            ["2143521435", "换个顺序再来"],
+            ["123215432", "混合一遍"],
+            ["543123455", "食指负责 4 和 5"],
+            ["1524315243", "最后一组"]
+          ]
+        },
+        {
+          group: "第三段 · 数字和符号",
+          name: "数字排 · 右手",
+          desc: "右手数字，0 在小指下面",
+          items: [
+            ["6789067890", "右手数字从小到大"],
+            ["0987609876", "再从大到小"],
+            ["6789009876", "顺着去，倒着回"],
+            ["6807968079", "跳着打，慢慢找"],
+            ["7968079680", "换个顺序再来"],
+            ["678987609", "混合一遍"],
+            ["098676789", "倒着再顺着"],
+            ["6079860798", "最后一组"]
+          ]
+        },
+        {
+          group: "第三段 · 数字和符号",
+          name: "数字大集合",
+          desc: "年份、日期、时间都能打了",
+          items: [
+            ["1234567890", "整排从左到右"],
+            ["0987654321", "整排倒回来"],
+            ["2026 1231", "年份和日期，中间按空格"],
+            ["8 30 12 00", "时间这样打"],
+            ["100 200 300", "整百数"],
+            ["13579 24680", "单数一排，双数一排"],
+            ["2027 0101", "新的一年"],
+            ["365 52 12", "一年有这么多天、周、月"],
+            ["12345 67890", "整排分两半"]
+          ]
+        },
+        {
+          group: "第三段 · 数字和符号",
+          name: "大小写和 Shift",
+          desc: "按住 Shift 再按字母，就是大写",
+          items: [
+            ["Aa Bb Cc", "先大写，再小写，成对来"],
+            ["Dd Ee Ff", "Shift 用另一只手的小指按住"],
+            ["Gg Hh Jj", "大写打完就松开 Shift"],
+            ["Lan", "岚的名字，L 要大写"],
+            ["Wuhan", "武汉，W 要大写"],
+            ["Ni Hao", "两个词的首字母大写"],
+            ["Wo Hen Hao", "一句里三个大写"],
+            ["ABC abc", "先全大写，再全小写"],
+            ["XYZ xyz", "最后一组"]
+          ]
+        },
+        {
+          group: "第三段 · 数字和符号",
+          name: "常用标点",
+          desc: "句号、问号、感叹号都练到",
+          items: [
+            ["ni hao.", "句号在右手无名指下面"],
+            ["ni hao ma?", "问号要按住 Shift 再按 / 键"],
+            ["zhen hao!", "感叹号是 Shift 加 1"],
+            ["hao, hen hao.", "逗号让句子喘口气"],
+            ["lao shi: hao", "冒号是 Shift 加 ; 键"],
+            ["wo shuo 'hao'", "单引号在右手小指边上"],
+            ['ta shuo "hao"', "双引号是 Shift 加单引号键"],
+            ["man man lai...", "三个句号，慢慢来"],
+            ["hao ma? hao!", "问一句，答一句"]
+          ]
+        },
+        /* 第四段：拼音拼读 */
+        {
+          group: "第四段 · 拼音拼读",
+          name: "声母练习",
+          desc: "23 个声母，一个不落",
+          items: [
+            ["bpmf", "b p m f，双唇音"],
+            ["dtnl", "d t n l，舌尖音"],
+            ["gkhjqx", "g k h j q x"],
+            ["zhchsh", "zh ch sh，翘舌音"],
+            ["rzcs", "r z c s，平舌音"],
+            ["ywywyw", "y w y w，半元音"],
+            ["bpmfdtnl", "前八个连起来"],
+            ["gkhjqxzh", "中间一段"],
+            ["chshrzcs", "翘舌和平舌"],
+            ["zhchshrzcs", "最后一组，慢慢分清"]
+          ]
+        },
+        {
+          group: "第四段 · 拼音拼读",
+          name: "韵母练习",
+          desc: "单韵母、复韵母、鼻韵母",
+          items: [
+            ["aoeiuv", "a o e i u v，v 就是 ü"],
+            ["aieiui", "ai ei ui，复韵母"],
+            ["aoouiu", "ao ou iu"],
+            ["ieveer", "ie ve er，ve 就是 üe"],
+            ["anenin", "an en in，前鼻音"],
+            ["unvnang", "un vn ang，vn 就是 ün"],
+            ["engingong", "eng ing ong，后鼻音"],
+            ["aieiui aoouiu", "复韵母连起来，中间空格"],
+            ["anenin unvn", "前鼻音连起来"],
+            ["angeng ingong", "后鼻音连起来"]
+          ]
+        },
+        {
+          group: "第四段 · 拼音拼读",
+          name: "声母韵母拼一拼",
+          desc: "声母加韵母，拼出音节",
+          zh: 1,
+          items: [
+            ["ba ma da", "爸 妈 大"],
+            ["po mo bo", "坡 摸 波"],
+            ["de te ne le", "的 特 呢 了"],
+            ["ge ke he", "哥 科 喝"],
+            ["ji qi xi", "鸡 七 西"],
+            ["zhu chu shu", "猪 出 书"],
+            ["zi ci si", "字 词 四"],
+            ["ri chi shi", "日 吃 是"],
+            ["yu wu lu", "鱼 五 路"],
+            ["lan yan", "岚 岩"]
+          ]
+        },
+        /* 第五段：常用词拼音 */
+        {
+          group: "第五段 · 常用词拼音",
+          name: "生活常用词",
+          desc: "每天都要打的词",
+          zh: 1,
+          items: [
+            ["nihao", "你好"], ["xiexie", "谢谢"], ["zaoshang", "早上"],
+            ["wanshang", "晚上"], ["jintian", "今天"], ["mingtian", "明天"],
+            ["zuotian", "昨天"], ["huijia", "回家"], ["shuijiao", "睡觉"],
+            ["qichuang", "起床"], ["xizao", "洗澡"], ["shuaya", "刷牙"],
+            ["maicai", "买菜"], ["zuofan", "做饭"]
+          ]
+        },
+        {
+          group: "第五段 · 常用词拼音",
+          name: "学校常用词",
+          desc: "当班主任天天用的词",
+          zh: 1,
+          items: [
+            ["laoshi", "老师"], ["xuesheng", "学生"], ["xuexiao", "学校"],
+            ["jiaoshi", "教室"], ["kecheng", "课程"], ["zuoye", "作业"],
+            ["kaoshi", "考试"], ["chengji", "成绩"], ["banzhuren", "班主任"],
+            ["jiazhang", "家长"], ["tongxue", "同学"], ["keben", "课本"],
+            ["qingjia", "请假"], ["fangxue", "放学"]
+          ]
+        },
+        {
+          group: "第五段 · 常用词拼音",
+          name: "工作常用词",
+          desc: "办公时最常打的词",
+          zh: 1,
+          items: [
+            ["gongzuo", "工作"], ["huiyi", "会议"], ["wenjian", "文件"],
+            ["diannao", "电脑"], ["shouji", "手机"], ["youjian", "邮件"],
+            ["dianhua", "电话"], ["tongshi", "同事"], ["lingdao", "领导"],
+            ["anpai", "安排"], ["wancheng", "完成"], ["xiaban", "下班"],
+            ["jiaban", "加班"], ["gongzi", "工资"]
+          ]
+        },
+        {
+          group: "第五段 · 常用词拼音",
+          name: "吃喝常用词",
+          desc: "民以食为天",
+          zh: 1,
+          items: [
+            ["chifan", "吃饭"], ["heshui", "喝水"], ["mifan", "米饭"],
+            ["miantiao", "面条"], ["huoguo", "火锅"], ["shuiguo", "水果"],
+            ["pingguo", "苹果"], ["xiangjiao", "香蕉"], ["niunai", "牛奶"],
+            ["kafei", "咖啡"], ["chaye", "茶叶"], ["jidan", "鸡蛋"],
+            ["mianbao", "面包"], ["tangguo", "糖果"]
+          ]
+        },
+        {
+          group: "第五段 · 常用词拼音",
+          name: "出行常用词",
+          desc: "出门在外用得上",
+          zh: 1,
+          items: [
+            ["chumen", "出门"], ["daojia", "到家"], ["ditie", "地铁"],
+            ["gongjiao", "公交"], ["qiche", "汽车"], ["huoche", "火车"],
+            ["feiji", "飞机"], ["lvyou", "旅游"], ["qizixingche", "骑自行车"],
+            ["zoulu", "走路"], ["lukou", "路口"], ["honglvdeng", "红绿灯"],
+            ["chezhan", "车站"], ["ditu", "地图"]
+          ]
+        },
+        {
+          group: "第五段 · 常用词拼音",
+          name: "天气和时间",
+          desc: "聊天气、说时间",
+          zh: 1,
+          items: [
+            ["tianqi", "天气"], ["qingtian", "晴天"], ["yutian", "雨天"],
+            ["xiayu", "下雨"], ["guafeng", "刮风"], ["jiangwen", "降温"],
+            ["taiyang", "太阳"], ["yueliang", "月亮"], ["xingqi", "星期"],
+            ["zhoumo", "周末"], ["shangwu", "上午"], ["xiawu", "下午"],
+            ["yewan", "夜晚"], ["mingnian", "明年"]
+          ]
+        },
+        /* 第六段：打成句子 */
+        {
+          group: "第六段 · 打成句子",
+          name: "短句拼音",
+          desc: "词和词之间，按一下空格",
+          zh: 1,
+          items: [
+            ["wo hen hao", "我很好"],
+            ["man man lai", "慢慢来"],
+            ["jin tian hen kai xin", "今天很开心"],
+            ["zao dian xiu xi", "早点休息"],
+            ["wo ai ni", "我爱你"],
+            ["ni chi fan le ma", "你吃饭了吗"],
+            ["wo hui jia le", "我回家了"],
+            ["jin tian tian qi hao", "今天天气好"],
+            ["ming tian jian", "明天见"],
+            ["xie xie ni", "谢谢你"],
+            ["wo xiang he shui", "我想喝水"],
+            ["ni lei le ma", "你累了吗"]
+          ]
+        },
+        {
+          group: "第六段 · 打成句子",
+          name: "长句拼音",
+          desc: "一口气打完一整句",
+          zh: 1,
+          items: [
+            ["jin tian xue xiao li you hen duo xue sheng", "今天学校里有很多学生"],
+            ["wo men wan shang yi qi chi huo guo", "我们晚上一起吃火锅"],
+            ["ming tian zao shang wo yao zao dian qi chuang", "明天早上我要早点起床"],
+            ["tian qi leng le ni yao duo chuan yi dian", "天气冷了你要多穿一点"],
+            ["xia ban yi hou wo men yi qi hui jia", "下班以后我们一起回家"],
+            ["zhou mo wo men qu gong yuan san bu", "周末我们去公园散步"],
+            ["ni man man lian xi jiu hui yue lai yue kuai", "你慢慢练习就会越来越快"],
+            ["jin tian de zuo ye xue sheng dou wan cheng le", "今天的作业学生都完成了"]
+          ]
+        },
+        {
+          group: "第六段 · 打成句子",
+          name: "综合复习大挑战",
+          desc: "大小写、数字、标点全用上",
+          zh: 1,
+          items: [
+            ["Lan, ni hao!", "岚，你好！"],
+            ["Jin tian shi 12 yue 31 ri.", "今天是12月31日。"],
+            ["Wo men 7 dian chi huo guo.", "我们7点吃火锅。"],
+            ["Ni man man lai, bu yao ji.", "你慢慢来，不要急。"],
+            ["Xue sheng men dou hen ting hua.", "学生们都很听话。"],
+            ["Ming tian jian, zao dian xiu xi!", "明天见，早点休息！"],
+            ["Wo ai ni, yi zhi ai ni.", "我爱你，一直爱你。"],
+            ["2027 nian, wo men yi qi jia you!", "2027年，我们一起加油！"]
+          ]
+        }
+      ];
+
+      var FINGERS = {
+        "1": "左手小指", q: "左手小指", a: "左手小指", z: "左手小指",
+        "2": "左手无名指", w: "左手无名指", s: "左手无名指", x: "左手无名指",
+        "3": "左手中指", e: "左手中指", d: "左手中指", c: "左手中指",
+        "4": "左手食指", r: "左手食指", f: "左手食指", v: "左手食指",
+        "5": "左手食指", t: "左手食指", g: "左手食指", b: "左手食指",
+        "6": "右手食指", y: "右手食指", h: "右手食指", n: "右手食指",
+        "7": "右手食指", u: "右手食指", j: "右手食指", m: "右手食指",
+        "8": "右手中指", i: "右手中指", k: "右手中指", ",": "右手中指",
+        "9": "右手无名指", o: "右手无名指", l: "右手无名指", ".": "右手无名指",
+        "0": "右手小指", "-": "右手小指", "=": "右手小指",
+        p: "右手小指", ";": "右手小指", "'": "右手小指", "/": "右手小指",
+        " ": "大拇指"
+      };
+
+      /* 按住 Shift 时，这些键打出的符号 */
+      var SHIFT_MAP = {
+        "1": "!", "2": "@", "3": "#", "4": "$", "5": "%",
+        "6": "^", "7": "&", "8": "*", "9": "(", "0": ")",
+        "-": "_", "=": "+", ";": ":", "'": '"',
+        ",": "<", ".": ">", "/": "?"
+      };
+      var SHIFT_BASE = {};
+      Object.keys(SHIFT_MAP).forEach(function (k) { SHIFT_BASE[SHIFT_MAP[k]] = k; });
+
+      function needsShift(ch) {
+        return /[A-Z]/.test(ch) || SHIFT_BASE[ch] !== undefined;
+      }
+      function baseKeyOf(ch) {
+        if (/[A-Z]/.test(ch)) return ch.toLowerCase();
+        return SHIFT_BASE[ch] || ch;
+      }
+      /* 打左手的键用右手 Shift，反之亦然 */
+      function shiftSideOf(ch) {
+        var finger = FINGERS[baseKeyOf(ch)] || "";
+        return finger.indexOf("左") === 0 ? "右" : "左";
+      }
+
+      var ROWS = [
+        { keys: "1234567890-=", cls: "" },
+        { keys: "qwertyuiop", cls: "" },
+        { keys: "asdfghjkl;'", cls: "offset-1" },
+        { keys: "zxcvbnm,./", cls: "offset-2" }
+      ];
+
+      var PRAISE = [
+        "很好，就是这样，稳稳的。", "打得真顺，手指开始记路了。",
+        "这一组很漂亮，继续慢慢来。", "手感在变好啦，不用急。",
+        "对啦，眼睛一直看着屏幕就好。", "哇，这组一气呵成。",
+        "越来越像那么回事啦。", "手指自己找到家了，真棒。",
+        "不慌不忙，这就是最好的节奏。", "又完成一组，离熟练近了一步。"
+      ];
+      var COMFORT = [
+        "没关系，看看亮起来的键，再试一次。",
+        "就差一点点，慢慢来，不扣分。",
+        "打错很正常，手指还在认路呢。",
+        "别急，深呼吸，看准亮键再按。",
+        "这一下不算数，咱们重新来这个键。"
+      ];
+      var GROUP_INTRO = {
+        "第一段": "两个食指先摸到 F 和 J 的小凸点，其余手指自然搭在中间一排。",
+        "第二段": "手指从中间一排伸出去打，打完马上回中间一排休息。",
+        "第三段": "手指伸得远一点没关系，打完记得回中间一排；大写就先点一下 Shift 锁住，再按字母。",
+        "第四段": "把拼音一个字母一个字母打出来，嘴里念着拼，手会跟上。",
+        "第五段": "打的是平时说话的词，念一遍再打，不用想键盘在哪。",
+        "第六段": "一整句慢慢打，词和词之间用大拇指按一下空格。"
+      };
+
+      var state = {
+        level: 0,
+        round: 1,
+        order: [],
+        item: 0,
+        pos: 0,
+        shiftOn: false,
+        hits: 0,
+        misses: 0,
+        doneChars: 0,
+        totalChars: 0,
+        startedAt: null,
+        elapsedBefore: 0,
+        finished: false,
+        sound: false,
+        praiseIdx: 0,
+        comfortIdx: 0,
+        streak: 0,
+        paused: false,
+        autoPaused: false,
+        shiftLocked: false,
+        snapshots: {},
+        completed: {},
+        restReminded: false
+      };
+
+      var els = {};
+      ["levelList", "stage", "stageTitle", "roundMeta", "timer", "hitCount",
+       "progressBar", "progressFill", "practiceZone", "targetLabel", "target",
+       "hint", "feedback", "donePanel", "doneText", "keyboard",
+       "levelIntro", "progressPct", "remainText", "pausedBanner", "focusBanner",
+       "pauseBtn", "bigEyeBtn", "restBtn",
+       "restartBtn", "soundBtn", "againBtn", "nextBtn"].forEach(function (id) {
+        els[id] = document.getElementById(id);
+      });
+
+      var keyEls = {};
+
+      function mixColor(t) {
+        // white -> soft pink -> deeper pink, like the white-pink gradient keycaps
+        var stops = [[255, 255, 255], [255, 214, 230], [249, 168, 201], [244, 114, 182]];
+        var seg = Math.min(2, Math.floor(t * 3));
+        var local = t * 3 - seg;
+        var a = stops[seg], b = stops[seg + 1];
+        var rgb = a.map(function (v, i) { return Math.round(v + (b[i] - v) * local); });
+        return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
+      }
+
+      function setShiftOn(on, locked) {
+        state.shiftOn = on;
+        state.shiftLocked = on && !!locked;
+        ["shift-left", "shift-right"].forEach(function (id) {
+          if (keyEls[id]) keyEls[id].classList.toggle("shift-on", on);
+        });
+      }
+
+      function clickKey(k) {
+        var ch = k;
+        if (state.shiftOn && k !== " ") {
+          ch = /[a-z]/.test(k) ? k.toUpperCase() : (SHIFT_MAP[k] || k);
+          setShiftOn(false);
+        }
+        if (k === "backspace") { doBackspace(); return; }
+        handleKey(ch);
+      }
+
+      function buildKeyboard() {
+        ROWS.forEach(function (row) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "kb-row " + row.cls;
+          var keys = row.keys.split("");
+          keys.forEach(function (k, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "key" + ((k === "f" || k === "j") ? " home" : "");
+            btn.textContent = k.toUpperCase();
+            btn.style.background = mixColor(i / (keys.length - 1));
+            btn.setAttribute("aria-label", "键 " + k.toUpperCase());
+            btn.addEventListener("click", function () { clickKey(k); btn.blur(); });
+            keyEls[k] = btn;
+            rowEl.appendChild(btn);
+          });
+          els.keyboard.appendChild(rowEl);
+        });
+        var spaceRow = document.createElement("div");
+        spaceRow.className = "kb-row";
+        ["left", "right"].forEach(function (side, idx) {
+          var shift = document.createElement("button");
+          shift.type = "button";
+          shift.className = "key shift-key";
+          shift.textContent = "Shift";
+          shift.style.background = mixColor(idx === 0 ? 0.15 : 0.85);
+          shift.setAttribute("aria-label", (side === "left" ? "左" : "右") + " Shift 键，点一下再点字母就是大写");
+          shift.addEventListener("click", function () {
+            var on = !(state.shiftOn && state.shiftLocked);
+            setShiftOn(on, on);
+            els.feedback.textContent = on ? "Shift 锁好啦，下一个字母会是大写，打完自动松开。" : "Shift 松开啦。";
+            els.feedback.className = "feedback";
+            shift.blur();
+          });
+          keyEls["shift-" + side] = shift;
+          if (idx === 0) {
+            var back = document.createElement("button");
+            back.type = "button";
+            back.className = "key back-key";
+            back.textContent = "⌫ 删除";
+            back.style.background = mixColor(0.05);
+            back.setAttribute("aria-label", "删除键，退回去改上一个");
+            back.addEventListener("click", function () { clickKey("backspace"); back.blur(); });
+            keyEls["backspace"] = back;
+            spaceRow.appendChild(back);
+            spaceRow.appendChild(shift);
+          }
+          if (idx === 1) {
+            var space = document.createElement("button");
+            space.type = "button";
+            space.className = "key space-key";
+            space.textContent = "空 格";
+            space.style.background = mixColor(0.45);
+            space.setAttribute("aria-label", "空格键");
+            space.addEventListener("click", function () { clickKey(" "); space.blur(); });
+            keyEls[" "] = space;
+            spaceRow.appendChild(space);
+            spaceRow.appendChild(shift);
+          }
+        });
+        els.keyboard.appendChild(spaceRow);
+      }
+
+      function buildLevels() {
+        var lastGroup = "";
+        LEVELS.forEach(function (lv, i) {
+          if (lv.group && lv.group !== lastGroup) {
+            lastGroup = lv.group;
+            var head = document.createElement("li");
+            head.className = "level-group";
+            head.textContent = lv.group;
+            els.levelList.appendChild(head);
+          }
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "level-btn";
+          btn.innerHTML =
+            '<span class="level-num">' + (i + 1) + "</span>" +
+            '<span class="level-text"><span class="level-name">第' + (i + 1) + "关 · " + lv.name + "</span>" +
+            '<span class="level-desc">' + lv.desc + "</span></span>";
+          btn.innerHTML += '<span class="level-mark" data-mark="' + i + '"></span>';
+          btn.addEventListener("click", function () { saveSnapshot(); startLevel(i); btn.blur(); });
+          li.appendChild(btn);
+          els.levelList.appendChild(li);
+        });
+      }
+
+      function currentItem() {
+        return LEVELS[state.level].items[state.order[state.item]];
+      }
+
+      function currentText() {
+        return currentItem()[0];
+      }
+
+      function saveSnapshot() {
+        if (state.finished || state.hits === 0) return;
+        state.snapshots[state.level] = {
+          round: state.round, order: state.order.slice(), item: state.item, pos: state.pos,
+          hits: state.hits, misses: state.misses, doneChars: state.doneChars,
+          elapsedBefore: elapsedMs(), praiseIdx: state.praiseIdx
+        };
+        updateMarks();
+      }
+      function updateMarks() {
+        els.levelList.querySelectorAll("[data-mark]").forEach(function (m) {
+          var i = +m.getAttribute("data-mark");
+          if (state.completed[i]) { m.textContent = "✓ 打完啦"; m.className = "level-mark"; }
+          else if (state.snapshots[i]) { m.textContent = "打到一半"; m.className = "level-mark doing"; }
+          else { m.textContent = ""; m.className = "level-mark"; }
+        });
+      }
+      function setPaused(on, auto) {
+        if (state.finished) return;
+        state.paused = on;
+        state.autoPaused = on && !!auto;
+        if (on) {
+          state.elapsedBefore = elapsedMs();
+          state.startedAt = null;
+          els.timer.textContent = fmtTime(state.elapsedBefore);
+        }
+        els.pausedBanner.hidden = !on || !!auto;
+        els.pauseBtn.textContent = on ? "继续打" : "暂停休息";
+      }
+      function doBackspace() {
+        if (state.finished || state.paused) return;
+        if (state.pos > 0) {
+          state.pos -= 1;
+          state.doneChars = Math.max(0, state.doneChars - 1);
+          state.hits = Math.max(0, state.hits - 1);
+          state.streak = 0;
+          els.feedback.textContent = "退回来啦，重新打这个键就好。";
+          els.feedback.className = "feedback";
+          render();
+        } else {
+          els.feedback.textContent = "已经在这组最前面啦，直接打亮起来的键。";
+          els.feedback.className = "feedback";
+        }
+      }
+
+      function startLevel(idx, round, fresh) {
+        state.level = idx;
+        state.round = round || 1;
+        state.order = LEVELS[idx].items.map(function (_, i) { return i; });
+        if (state.round > 1) {
+          /* 再练一轮时打乱顺序，练的是真手感，不是背顺序 */
+          for (var i = state.order.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = state.order[i];
+            state.order[i] = state.order[j];
+            state.order[j] = tmp;
+          }
+        }
+        state.item = 0;
+        state.pos = 0;
+        setShiftOn(false);
+        state.hits = 0;
+        state.misses = 0;
+        state.doneChars = 0;
+        state.totalChars = LEVELS[idx].items.reduce(function (sum, it) { return sum + it[0].length; }, 0);
+        state.startedAt = null;
+        state.elapsedBefore = 0;
+        state.finished = false;
+        state.streak = 0;
+        state.paused = false;
+        state.autoPaused = false;
+        state.restReminded = false;
+        var restored = false;
+        var snap = !fresh && !round ? state.snapshots[idx] : null;
+        if (snap) {
+          state.round = snap.round; state.order = snap.order.slice();
+          state.item = snap.item; state.pos = snap.pos;
+          state.hits = snap.hits; state.misses = snap.misses;
+          state.doneChars = snap.doneChars; state.elapsedBefore = snap.elapsedBefore;
+          state.praiseIdx = snap.praiseIdx;
+          delete state.snapshots[idx];
+          restored = true;
+        }
+
+        var btns = els.levelList.querySelectorAll(".level-btn");
+        btns.forEach(function (b, i) {
+          if (i === idx) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
+        });
+
+        if (window.innerWidth > 860 && btns[idx]) {
+          btns[idx].scrollIntoView({ block: "nearest" });
+        }
+
+        els.stageTitle.textContent = "第" + (idx + 1) + "关 · " + LEVELS[idx].name;
+        var grp = (LEVELS[idx].group || "").slice(0, 3);
+        els.levelIntro.innerHTML = "这一关练的是：<b>" + LEVELS[idx].desc + "</b>。" +
+          (GROUP_INTRO[grp] || "") + "打错没关系，不前进也不扣分；练满 10 分钟就歇一歇、活动手腕。";
+        els.donePanel.hidden = true;
+        els.practiceZone.hidden = false;
+        els.pausedBanner.hidden = true;
+        els.focusBanner.hidden = true;
+        els.pauseBtn.textContent = "暂停休息";
+        els.pauseBtn.hidden = false;
+        els.nextBtn.hidden = true;
+        els.againBtn.hidden = true;
+        els.restBtn.hidden = true;
+        els.timer.textContent = fmtTime(state.elapsedBefore);
+        els.feedback.textContent = restored
+          ? "接着刚才的打，进度都给你留着呢。"
+          : state.round > 1
+            ? "第 " + state.round + " 轮，顺序打乱了，慢慢打。"
+            : "不用点任何地方，直接在键盘上打，第一个键已经亮起来了。";
+        updateMarks();
+        els.feedback.className = "feedback";
+        render();
+      }
+
+      function render() {
+        var lv = LEVELS[state.level];
+        var item = currentItem();
+        var text = item[0];
+        var label = item[1];
+
+        els.roundMeta.textContent =
+          (state.round > 1 ? "第 " + state.round + " 轮 · " : "") +
+          "第 " + (state.item + 1) + " / " + lv.items.length + " 组";
+        els.hitCount.textContent = state.hits;
+
+        var pct = state.totalChars ? Math.round((state.doneChars / state.totalChars) * 100) : 0;
+        els.progressFill.style.width = pct + "%";
+        els.progressBar.setAttribute("aria-valuenow", pct);
+        els.progressPct.textContent = pct + "%";
+        els.remainText.innerHTML = "还剩 <b>" + Math.max(0, state.totalChars - state.doneChars) +
+          " 个键</b> · 还剩 <b>" + (lv.items.length - state.item) + " 组</b>，打完这一关就可以休息";
+
+        if (lv.zh) {
+          els.targetLabel.innerHTML = '<span class="zh">' + label + "</span>";
+        } else {
+          els.targetLabel.textContent = label;
+        }
+
+        els.target.className = "target " + (text.length <= 8 ? "size-xl" : text.length <= 12 ? "size-lg" : "size-md");
+        els.target.setAttribute("aria-label", "要打：" + text.replace(/ /g, " 空格 "));
+        els.target.innerHTML = "";
+        text.split("").forEach(function (ch, i) {
+          var span = document.createElement("span");
+          span.className = "ch" + (ch === " " ? " space-ch" : "") +
+            (i < state.pos ? " done" : i === state.pos ? " now" : "");
+          span.textContent = ch === " " ? "空格" : ch;
+          els.target.appendChild(span);
+        });
+
+        var next = text[state.pos];
+        if (next !== undefined) {
+          var base = baseKeyOf(next);
+          var finger = FINGERS[base] || "";
+          if (next === " ") {
+            els.hint.innerHTML = '用<span class="finger">大拇指</span>按<span class="keyname">空格</span>';
+          } else if (needsShift(next)) {
+            var shown = /[A-Z]/.test(next) ? next : base.toUpperCase() + " 键（打出 " + next + "）";
+            els.hint.innerHTML =
+              '按住<span class="finger">' + shiftSideOf(next) + '手小指的 Shift</span>，再用<span class="finger">' +
+              finger + '</span>按<span class="keyname">' + shown + "</span>";
+          } else {
+            els.hint.innerHTML =
+              '用<span class="finger">' + finger + '</span>按<span class="keyname">' + next.toUpperCase() + "</span>";
+          }
+        } else {
+          els.hint.textContent = "";
+        }
+
+        Object.keys(keyEls).forEach(function (k) {
+          var lit = next !== undefined && (
+            k === baseKeyOf(next) ||
+            (needsShift(next) && k === "shift-" + (shiftSideOf(next) === "左" ? "left" : "right"))
+          );
+          keyEls[k].classList.toggle("target-key", lit);
+        });
+      }
+
+      var audioCtx = null;
+      function beep(freq, dur) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) { /* sound is optional */ }
+      }
+
+      function flashKey(k, cls) {
+        var el = keyEls[k];
+        if (!el) return;
+        el.classList.add(cls);
+        setTimeout(function () { el.classList.remove(cls); }, 180);
+      }
+
+      function handleKey(rawKey) {
+        if (state.finished || state.paused) return;
+        if (!state.startedAt) state.startedAt = Date.now();
+
+        var text = currentText();
+        var expected = text[state.pos];
+        /* 要打大写或 Shift 符号时必须打对；要打小写时大小写都算对 */
+        var correct = needsShift(expected)
+          ? rawKey === expected
+          : rawKey.toLowerCase() === expected;
+
+        if (correct) {
+          state.pos += 1;
+          state.hits += 1;
+          state.doneChars += 1;
+          state.streak += 1;
+          flashKey(baseKeyOf(expected), "pressed");
+          beep(660, 0.12);
+
+          if (state.pos >= text.length) {
+            if (state.item + 1 >= LEVELS[state.level].items.length) {
+              finishLevel();
+              return;
+            }
+            state.item += 1;
+            state.pos = 0;
+            els.feedback.textContent = PRAISE[state.praiseIdx % PRAISE.length];
+            state.praiseIdx += 1;
+            els.feedback.className = "feedback good";
+          } else if (state.streak > 0 && state.streak % 25 === 0) {
+            els.feedback.textContent = "连着打对 " + state.streak + " 个啦，手指越来越听话了。";
+            els.feedback.className = "feedback good";
+            spawnPetals(8);
+          } else if (els.feedback.className.indexOf("good") === -1) {
+            els.feedback.textContent = "";
+          }
+          render();
+        } else {
+          state.misses += 1;
+          state.streak = 0;
+          flashKey(baseKeyOf(rawKey), "wrong-key");
+          beep(220, 0.16);
+          els.feedback.textContent = needsShift(expected) && rawKey.toLowerCase() === baseKeyOf(expected)
+            ? "键对啦，就差 Shift：点一下屏幕上的 Shift 锁住，再按这个键。"
+            : COMFORT[state.comfortIdx++ % COMFORT.length];
+          els.feedback.className = "feedback";
+          els.target.classList.remove("shake");
+          void els.target.offsetWidth;
+          els.target.classList.add("shake");
+        }
+      }
+
+      function elapsedMs() {
+        if (!state.startedAt) return state.elapsedBefore;
+        return state.elapsedBefore + (Date.now() - state.startedAt);
+      }
+
+      function fmtTime(ms) {
+        var s = Math.floor(ms / 1000);
+        var m = Math.floor(s / 60);
+        s = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      setInterval(function () {
+        els.timer.textContent = fmtTime(elapsedMs());
+        if (!state.finished && !state.paused && !state.restReminded && elapsedMs() >= 600000) {
+          state.restReminded = true;
+          els.feedback.textContent = "已经练了 10 分钟啦，歇一歇、活动活动手腕，回来点「继续打」就行。";
+          els.feedback.className = "feedback good";
+        }
+      }, 500);
+
+      function finishLevel() {
+        state.finished = true;
+        state.elapsedBefore = elapsedMs();
+        state.startedAt = null;
+        els.timer.textContent = fmtTime(state.elapsedBefore);
+        els.hitCount.textContent = state.hits;
+        els.progressFill.style.width = "100%";
+        els.progressBar.setAttribute("aria-valuenow", "100");
+        els.progressPct.textContent = "100%";
+        els.remainText.innerHTML = "这一关全部打完啦，还剩 <b>0 个键</b>";
+        state.completed[state.level] = true;
+        delete state.snapshots[state.level];
+        updateMarks();
+        els.pauseBtn.hidden = true;
+        els.restBtn.hidden = false;
+        els.practiceZone.hidden = true;
+        els.donePanel.hidden = false;
+
+        var mins = Math.round(state.elapsedBefore / 60000);
+        var timeText = mins < 1 ? "不到 <b>1 分钟</b>" : "大约 <b>" + mins + " 分钟</b>";
+        var isLast = state.level === LEVELS.length - 1;
+        els.donePanel.querySelector(".big").innerHTML = '这一关<span class="accent">打完啦</span>';
+        els.doneText.innerHTML =
+          "用了" + timeText + "，打对了 <b>" + state.hits + " 个</b>键" +
+          (state.misses > 0 ? "，中间试错 " + state.misses + " 次，这很正常" : "，一次都没打错") + "。" +
+          (isLast
+            ? LEVELS.length + " 关全部打完啦，以后打字就是日常练习了。累了就休息，眼睛看看远处。"
+            : "今天练到这里就很好，休息一下眼睛。想巩固就再练一轮，顺序会打乱；想继续的话，下一关在等你。");
+        els.nextBtn.hidden = isLast;
+        els.nextBtn.textContent = "去第" + (state.level + 2) + "关";
+        els.againBtn.hidden = false;
+        els.againBtn.textContent = "再练一轮（第 " + (state.round + 1) + " 轮）";
+        setShiftOn(false);
+        Object.keys(keyEls).forEach(function (k) { keyEls[k].classList.remove("target-key"); });
+        beep(880, 0.25);
+        spawnPetals();
+      }
+
+      function spawnPetals(count) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = ["#ffb7d1", "#f9a8c9", "#ffd3e3", "#f472b6"];
+        for (var i = 0; i < (count || 22); i++) {
+          var p = document.createElement("span");
+          p.className = "petal";
+          var size = 9 + Math.random() * 10;
+          p.style.width = size + "px";
+          p.style.height = size + "px";
+          p.style.left = Math.random() * 96 + "%";
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = 2.2 + Math.random() * 1.8 + "s";
+          p.style.animationDelay = Math.random() * 0.7 + "s";
+          els.stage.appendChild(p);
+          (function (el) { setTimeout(function () { el.remove(); }, 5200); })(p);
+        }
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Shift") { if (!state.shiftLocked) setShiftOn(true); return; }
+        if (e.key === "Tab") { e.preventDefault(); return; }
+        if (/^F\d+$/.test(e.key)) { e.preventDefault(); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "Escape") { if (!state.finished) setPaused(!state.paused); return; }
+        if (e.key === "Enter" && state.finished) {
+          e.preventDefault();
+          if (state.level + 1 < LEVELS.length) startLevel(state.level + 1, 1, true);
+          else startLevel(state.level, state.round + 1, true);
+          return;
+        }
+        if (e.key === "Enter" && state.paused) { setPaused(false); return; }
+        if (e.key === "Backspace") { e.preventDefault(); doBackspace(); return; }
+        if (e.repeat) return;
+        if (e.key === " ") e.preventDefault();
+        if (e.key.length !== 1) return;
+        var expected = state.finished ? "" : currentText()[state.pos];
+        if (e.getModifierState && e.getModifierState("CapsLock") && /[a-zA-Z]/.test(e.key) && !/[A-Z]/.test(expected || "")) {
+          els.feedback.textContent = "大写锁定开着呢，按一下 Caps Lock 关掉会更顺。这次先帮你算对。";
+          els.feedback.className = "feedback";
+        }
+        handleKey(e.key);
+      });
+      document.addEventListener("keyup", function (e) {
+        if (e.key === "Shift" && !state.shiftLocked) setShiftOn(false);
+      });
+      window.addEventListener("blur", function () {
+        if (!state.finished && !state.paused && state.startedAt) { setPaused(true, true); els.focusBanner.hidden = false; }
+      });
+      window.addEventListener("focus", function () {
+        if (state.paused && state.autoPaused) {
+          setPaused(false);
+          els.focusBanner.hidden = true;
+          els.feedback.textContent = "回来啦，接着刚才的打，第一个要按的键亮着呢。";
+          els.feedback.className = "feedback good";
+        }
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (!state.finished && !state.paused && state.startedAt) setPaused(true, true);
+        } else if (state.paused && state.autoPaused) {
+          setPaused(false);
+          els.feedback.textContent = "回来啦，接着刚才的打。";
+          els.feedback.className = "feedback good";
+        }
+      });
+      els.stage.addEventListener("click", function () {
+        els.focusBanner.hidden = true;
+        if (state.paused && state.autoPaused) setPaused(false);
+      });
+
+      els.pauseBtn.addEventListener("click", function () {
+        setPaused(!state.paused);
+        if (!state.paused) {
+          els.feedback.textContent = "接着打，亮起来的键就是下一个。";
+          els.feedback.className = "feedback good";
+        }
+        els.pauseBtn.blur();
+      });
+      els.bigEyeBtn.addEventListener("click", function () {
+        var on = document.body.classList.toggle("big-eye");
+        els.bigEyeBtn.textContent = "大字护眼：" + (on ? "开" : "关");
+        els.bigEyeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        els.bigEyeBtn.blur();
+      });
+      els.restBtn.addEventListener("click", function () {
+        els.donePanel.querySelector(".big").innerHTML = '先<span class="accent">休息一下</span>';
+        els.doneText.innerHTML = "眼睛看看远处，手腕转一转，喝口水。今天练到这里已经很好啦，想继续的时候再点下面任意一个按钮。焦糖陪你歇着。";
+        els.restBtn.blur();
+      });
+      els.restartBtn.addEventListener("click", function () {
+        delete state.snapshots[state.level];
+        startLevel(state.level, 1, true);
+        els.restartBtn.blur();
+      });
+      els.nextBtn.addEventListener("click", function () {
+        if (state.level + 1 < LEVELS.length) startLevel(state.level + 1, 1, true);
+        els.nextBtn.blur();
+      });
+      els.againBtn.addEventListener("click", function () {
+        startLevel(state.level, state.round + 1, true);
+        els.againBtn.blur();
+      });
+      els.soundBtn.addEventListener("click", function () {
+        state.sound = !state.sound;
+        els.soundBtn.textContent = "声音：" + (state.sound ? "开" : "关");
+        els.soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
+        if (state.sound) beep(660, 0.12);
+        els.soundBtn.blur();
+      });
+
+      buildKeyboard();
+      buildLevels();
+      startLevel(0);
+    </script>
+  </body>
+</html>
